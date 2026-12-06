@@ -1,0 +1,56 @@
+name: Monthly PF2e ORC Rules Sync
+
+on:
+  schedule:
+    - cron: "0 14 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-pf2e-rules
+  cancel-in-progress: false
+
+jobs:
+  sync-pf2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check sync script availability & run sync
+        id: sync
+        run: |
+          if [ ! -f backend/scripts/sync_pf2e_orc_rules.py ]; then
+            echo "sync_pf2e_orc_rules.py not on dev yet; skipping."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          pip install --quiet beautifulsoup4
+          python backend/scripts/sync_pf2e_orc_rules.py
+          if git status --porcelain backend/data/rules/ | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open automated PR if rules changed
+        if: steps.sync.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: dev
+          branch: chore/sync-pf2e-orc-rules
+          commit-message: "chore(rules): sync updated PF2e ORC rules from foundryvtt/pf2e"
+          title: "chore(rules): monthly Pathfinder 2e Remaster ORC sync"
+          body: "Automated monthly sync of ORC-licensed rules and Player Core spells from `foundryvtt/pf2e`."
+          delete-branch: true

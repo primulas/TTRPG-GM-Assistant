@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Monster Statistics by Challenge Rating (D&amp;D 5e &amp; 5.5e) — Sly Flourish</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Segoe+UI:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-darkest: #0a0c10;
+      --bg-dark: #0f121a;
+      --bg-card: #121622;
+      --bg-card-alt: #161a29;
+      --border-color: rgba(212, 175, 55, 0.3);
+      --border-light: rgba(255, 255, 255, 0.08);
+      --border-cell: rgba(255, 255, 255, 0.06);
+      --accent-gold: #d4af37;
+      --accent-gold-hover: #f1d779;
+      --accent-green: #2ecc71;
+      --color-text: #e2e8f0;
+      --color-text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--bg-darkest);
+      color: var(--color-text);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    .doc-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 18, 26, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    }
+    .nav-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #12141a;
+      background: var(--accent-gold);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      background: var(--accent-gold-hover);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+    .doc-container {
+      max-width: 1200px;
+      margin: 25px auto;
+      padding: 25px 30px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    }
+    .header-banner {
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 14px;
+    }
+    .chart-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #f1d779;
+      letter-spacing: 0.04em;
+      margin: 0 0 12px 0;
+      text-transform: uppercase;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .badge-rules {
+      background: rgba(46, 204, 113, 0.15);
+      border: 1px solid var(--accent-green);
+      color: var(--accent-green);
+    }
+    .badge-author {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+    }
+    .table-container {
+      overflow-x: auto;
+      margin: 15px 0 25px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-dark);
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+    table.stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.88rem;
+      border-spacing: 0;
+    }
+    table.stats-table th {
+      background: #141824;
+      color: var(--accent-gold);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 12px 14px;
+      border: 1px solid var(--border-cell);
+      text-align: left;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      white-space: nowrap;
+    }
+    table.stats-table th.col-center, table.stats-table td.col-center {
+      text-align: center;
+    }
+    table.stats-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--border-cell);
+      color: var(--color-text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.stats-table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    table.stats-table tr:hover {
+      background: rgba(212, 175, 55, 0.08);
+    }
+    table.stats-table td.example-cell {
+      white-space: normal;
+      min-width: 220px;
+      color: #cbd5e1;
+    }
+    table.stats-table td.cr-cell {
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(20, 24, 36, 0.6);
+    }
+    .guide-accordion {
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 14px 18px;
+    }
+    .accordion-summary {
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-size: 1.05rem;
+      user-select: none;
+      outline: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .accordion-summary:hover {
+      color: var(--accent-gold-hover);
+    }
+    .accordion-content {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border-light);
+      color: var(--color-text);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .accordion-content h3 {
+      font-family: 'Cinzel', serif;
+      color: #f1d779;
+      font-size: 1.15rem;
+      margin-top: 1.5em;
+      margin-bottom: 0.4em;
+    }
+    .accordion-content h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--accent-gold);
+      font-size: 1.02rem;
+      margin-top: 1.2em;
+      margin-bottom: 0.3em;
+    }
+    .license-card {
+      margin-top: 35px;
+      padding: 16px 20px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+    .license-card h4 {
+      margin-top: 0;
+      color: var(--accent-gold);
+      font-family: 'Cinzel', serif;
+    }
+    .license-card p {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+    .license-card a {
+      color: var(--accent-gold);
+      text-decoration: underline;
+    }
+    .license-card a:hover {
+      color: var(--accent-gold-hover);
+    }
+    @media (max-width: 768px) {
+      .doc-container { padding: 16px; margin: 10px auto; }
+      .doc-navbar { padding: 10px 14px; flex-direction: column; gap: 10px; }
+      .chart-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-navbar">
+    <div class="nav-brand">
+      <span>📊</span> Monster Statistics by CR (Sly Flourish)
+    </div>
+    <div class="nav-actions">
+      <a href="/" class="nav-btn">&larr; Return to Assistant</a>
+    </div>
+  </div>
+
+  <div class="doc-container">
+    <div class="header-banner">
+      <h1 id="monster-statistics-by-challenge-rating" class="chart-title">Monster Statistics by Challenge Rating</h1>
+      <div class="badge-row">
+        <span class="badge badge-rules">✓ D&amp;D 5e (2014) &amp; D&amp;D 5.5e (2024) Compatible</span>
+        <span class="badge badge-author">By Michael E. Shea / Sly Flourish</span>
+        <span class="badge badge-author">Creative Commons CC BY 4.0</span>
+      </div>
+    </div>
+
+    <!-- MAIN HERO TABLE: Immediately visible above the fold matching Image 2 -->
+    <div class="table-container">
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th class="col-center">CR</th>
+            <th class="col-center">EQY CHAR LVL</th>
+            <th class="col-center">AC/DC</th>
+            <th>HP</th>
+            <th class="col-center">PROF BONUS</th>
+            <th class="col-center">DAMAGE PER ROUND</th>
+            <th class="col-center"># ATTACKS</th>
+            <th>DAMAGE</th>
+            <th>EXAMPLE MONSTER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-center cr-cell">0</td>
+            <td class="col-center">&lt; 1</td>
+            <td class="col-center">10</td>
+            <td>3 (2-4)</td>
+            <td class="col-center">+2</td>
+            <td class="col-center">2</td>
+            <td class="col-center">1</td>
+            <td>2 (1d4)</td>
+            <td class="example-cell">Commoner, rat, spider</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">1/8</td>
+            <td class="col-center">&lt; 1</td>
+            <td class="col-center">11</td>
+            <td>9 (7-11)</td>
+            <td class="col-center">+3</td>
+            <td class="col-center">3</td>
+            <td class="col-center">1</td>
+            <td>4 (1d6 + 1)</td>
+            <td class="example-cell">Bandit, cultist, giant rat</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">1/4</td>
+            <td class="col-center">1</td>
+            <td class="col-center">11</td>
+            <td>13 (10-16)</td>
+            <td class="col-center">+3</td>
+            <td class="col-center">5</td>
+            <td class="col-center">1</td>
+            <td>5 (1d6 + 2)</td>
+            <td class="example-cell">Acolyte, skeleton, wolf</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">1/2</td>
+            <td class="col-center">2</td>
+            <td class="col-center">12</td>
+            <td>22 (17-28)</td>
+            <td class="col-center">+4</td>
+            <td class="col-center">8</td>
+            <td class="col-center">2</td>
+            <td>4 (1d4 + 2)</td>
+            <td class="example-cell">Black bear, scout, shadow</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">1</td>
+            <td class="col-center">3</td>
+            <td class="col-center">12</td>
+            <td>33 (25-41)</td>
+            <td class="col-center">+5</td>
+            <td class="col-center">12</td>
+            <td class="col-center">2</td>
+            <td>6 (1d8 + 2)</td>
+            <td class="example-cell">Dire wolf, specter, spy</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">2</td>
+            <td class="col-center">5</td>
+            <td class="col-center">13</td>
+            <td>45 (34-56)</td>
+            <td class="col-center">+5</td>
+            <td class="col-center">17</td>
+            <td class="col-center">2</td>
+            <td>9 (2d6 + 2)</td>
+            <td class="example-cell">Ghast, ogre, priest</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">3</td>
+            <td class="col-center">7</td>
+            <td class="col-center">13</td>
+            <td>65 (49-81)</td>
+            <td class="col-center">+5</td>
+            <td class="col-center">23</td>
+            <td class="col-center">2</td>
+            <td>12 (2d8 + 3)</td>
+            <td class="example-cell">Knight, mummy, werewolf</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">4</td>
+            <td class="col-center">9</td>
+            <td class="col-center">14</td>
+            <td>84 (64-106)</td>
+            <td class="col-center">+6</td>
+            <td class="col-center">28</td>
+            <td class="col-center">2</td>
+            <td>14 (3d8 + 1)</td>
+            <td class="example-cell">Ettin, ghost</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">5</td>
+            <td class="col-center">10</td>
+            <td class="col-center">15</td>
+            <td>95 (71-119)</td>
+            <td class="col-center">+7</td>
+            <td class="col-center">35</td>
+            <td class="col-center">3</td>
+            <td>12 (3d6 + 2)</td>
+            <td class="example-cell">Elemental, gladiator, vampire spawn</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">6</td>
+            <td class="col-center">11</td>
+            <td class="col-center">15</td>
+            <td>112 (84-140)</td>
+            <td class="col-center">+7</td>
+            <td class="col-center">41</td>
+            <td class="col-center">3</td>
+            <td>14 (3d6 + 4)</td>
+            <td class="example-cell">Mage, medusa, wyvern</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">7</td>
+            <td class="col-center">12</td>
+            <td class="col-center">15</td>
+            <td>130 (98-162)</td>
+            <td class="col-center">+7</td>
+            <td class="col-center">47</td>
+            <td class="col-center">3</td>
+            <td>16 (3d8 + 3)</td>
+            <td class="example-cell">Stone giant, young black dragon</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">8</td>
+            <td class="col-center">13</td>
+            <td class="col-center">15</td>
+            <td>136 (102-170)</td>
+            <td class="col-center">+7</td>
+            <td class="col-center">53</td>
+            <td class="col-center">3</td>
+            <td>18 (3d10 + 2)</td>
+            <td class="example-cell">Assassin, frost giant</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">9</td>
+            <td class="col-center">15</td>
+            <td class="col-center">16</td>
+            <td>145 (109-181)</td>
+            <td class="col-center">+8</td>
+            <td class="col-center">59</td>
+            <td class="col-center">3</td>
+            <td>19 (3d10 + 3)</td>
+            <td class="example-cell">Bone devil, fire giant, young blue dragon</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">10</td>
+            <td class="col-center">16</td>
+            <td class="col-center">17</td>
+            <td>155 (116-194)</td>
+            <td class="col-center">+9</td>
+            <td class="col-center">65</td>
+            <td class="col-center">4</td>
+            <td>16 (3d8 + 3)</td>
+            <td class="example-cell">Stone golem, young red dragon</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">11</td>
+            <td class="col-center">17</td>
+            <td class="col-center">17</td>
+            <td>165 (124-206)</td>
+            <td class="col-center">+9</td>
+            <td class="col-center">71</td>
+            <td class="col-center">4</td>
+            <td>18 (3d10 + 2)</td>
+            <td class="example-cell">Djinni, efreeti, horned devil</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">12</td>
+            <td class="col-center">18</td>
+            <td class="col-center">17</td>
+            <td>175 (131-219)</td>
+            <td class="col-center">+9</td>
+            <td class="col-center">77</td>
+            <td class="col-center">4</td>
+            <td>19 (3d10 + 3)</td>
+            <td class="example-cell">Archmage, erinyes</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">13</td>
+            <td class="col-center">19</td>
+            <td class="col-center">18</td>
+            <td>184 (138-230)</td>
+            <td class="col-center">+10</td>
+            <td class="col-center">83</td>
+            <td class="col-center">4</td>
+            <td>21 (4d8 + 3)</td>
+            <td class="example-cell">Adult white dragon, storm giant, vampire</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">14</td>
+            <td class="col-center">20</td>
+            <td class="col-center">19</td>
+            <td>196 (147-245)</td>
+            <td class="col-center">+11</td>
+            <td class="col-center">89</td>
+            <td class="col-center">4</td>
+            <td>22 (4d10)</td>
+            <td class="example-cell">Adult black dragon, ice devil</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">15</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">19</td>
+            <td>210 (158-263)</td>
+            <td class="col-center">+11</td>
+            <td class="col-center">95</td>
+            <td class="col-center">5</td>
+            <td>19 (3d10 + 3)</td>
+            <td class="example-cell">Adult green dragon, mummy lord, purple worm</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">16</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">19</td>
+            <td>229 (172-286)</td>
+            <td class="col-center">+11</td>
+            <td class="col-center">101</td>
+            <td class="col-center">5</td>
+            <td>21 (4d8 + 3)</td>
+            <td class="example-cell">Adult blue dragon, iron golem, marilith</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">17</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">20</td>
+            <td>246 (185-308)</td>
+            <td class="col-center">+12</td>
+            <td class="col-center">107</td>
+            <td class="col-center">5</td>
+            <td>22 (3d12 + 3)</td>
+            <td class="example-cell">Adult red dragon</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">18</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">21</td>
+            <td>266 (200-333)</td>
+            <td class="col-center">+13</td>
+            <td class="col-center">113</td>
+            <td class="col-center">5</td>
+            <td>23 (4d10 + 1)</td>
+            <td class="example-cell">Demilich</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">19</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">21</td>
+            <td>285 (214-356)</td>
+            <td class="col-center">+13</td>
+            <td class="col-center">119</td>
+            <td class="col-center">5</td>
+            <td>24 (4d10 + 2)</td>
+            <td class="example-cell">Balor</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">20</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">21</td>
+            <td>300 (225-375)</td>
+            <td class="col-center">+13</td>
+            <td class="col-center">132</td>
+            <td class="col-center">5</td>
+            <td>26 (4d12)</td>
+            <td class="example-cell">Ancient white dragon, pit fiend</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">21</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">22</td>
+            <td>325 (244-406)</td>
+            <td class="col-center">+14</td>
+            <td class="col-center">150</td>
+            <td class="col-center">5</td>
+            <td>30 (4d12 + 4)</td>
+            <td class="example-cell">Ancient black dragon, lich, solar</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">22</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">23</td>
+            <td>350 (263-438)</td>
+            <td class="col-center">+15</td>
+            <td class="col-center">168</td>
+            <td class="col-center">5</td>
+            <td>34 (4d12 + 8)</td>
+            <td class="example-cell">Ancient green dragon</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">23</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">23</td>
+            <td>375 (281-469)</td>
+            <td class="col-center">+15</td>
+            <td class="col-center">186</td>
+            <td class="col-center">5</td>
+            <td>37 (6d10 + 4)</td>
+            <td class="example-cell">Ancient blue dragon, kraken</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">24</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">23</td>
+            <td>400 (300-500)</td>
+            <td class="col-center">+15</td>
+            <td class="col-center">204</td>
+            <td class="col-center">5</td>
+            <td>41 (6d10 + 8)</td>
+            <td class="example-cell">Ancient red dragon</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">25</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">24</td>
+            <td>430 (323-538)</td>
+            <td class="col-center">+16</td>
+            <td class="col-center">222</td>
+            <td class="col-center">5</td>
+            <td>44 (6d10 + 11)</td>
+            <td class="example-cell">—</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">26</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">25</td>
+            <td>460 (345-575)</td>
+            <td class="col-center">+17</td>
+            <td class="col-center">240</td>
+            <td class="col-center">5</td>
+            <td>48 (6d10 + 15)</td>
+            <td class="example-cell">—</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">27</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">25</td>
+            <td>490 (368-613)</td>
+            <td class="col-center">+17</td>
+            <td class="col-center">258</td>
+            <td class="col-center">5</td>
+            <td>52 (6d10 + 19)</td>
+            <td class="example-cell">—</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">28</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">25</td>
+            <td>540 (405-675)</td>
+            <td class="col-center">+17</td>
+            <td class="col-center">276</td>
+            <td class="col-center">5</td>
+            <td>55 (6d10 + 22)</td>
+            <td class="example-cell">—</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">29</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">26</td>
+            <td>600 (450-750)</td>
+            <td class="col-center">+18</td>
+            <td class="col-center">294</td>
+            <td class="col-center">5</td>
+            <td>59 (6d10 + 26)</td>
+            <td class="example-cell">—</td>
+          </tr>
+          <tr>
+            <td class="col-center cr-cell">30</td>
+            <td class="col-center">&gt; 20</td>
+            <td class="col-center">27</td>
+            <td>666 (500-833)</td>
+            <td class="col-center">+19</td>
+            <td class="col-center">312</td>
+            <td class="col-center">5</td>
+            <td>62 (6d10 + 29)</td>
+            <td class="example-cell">Tarrasque</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECONDARY GUIDANCE: Collapsible below the table -->
+    <details class="guide-accordion">
+      <summary class="accordion-summary">
+        <span>📖 Quick Monster Building Guide, Column Descriptions &amp; Customization</span>
+      </summary>
+      <div class="accordion-content">
+        <h3>Building a Quick Monster</h3>
+        <p>Sometimes you need a monster right now but you don't have the right one handy. Maybe the creature you're imagining doesn't exist in any given book of published monsters, or you simply don't have the time to look it up. Maybe you're in the middle of your game and want some quick statistics for a creature you didn't think you'd need. For all these problems, this section offers solutions.</p>
+        <p>The core tool for building a quick monster for a 5e game is the Monster Statistics by Challenge Rating table, which offers you a set of statistics that can be used to build and run a quick monster of any challenge rating (CR). You then have two paths for customizing a monster built from these baseline statistics—with flavor and description during the game, or with a refinement of the creature's mechanics.</p>
+        <p>It's worth your time to review and understand how this table works before you start using it in your game. Read the column descriptions. Understand the relationship between a monster's challenge rating and equivalent character level. Once you've internalized how this table works, you can use it in seconds to build a monster and throw that foe into your game.</p>
+
+        <h3>Column Descriptions</h3>
+        <p><strong><em>Monster CR.</em></strong> The challenge ratings presented in the CR column are the baseline measure to determine the relative difficulty of a monster in combat. You'll almost always reference this column first when building a quick monster.</p>
+        <p><strong><em>Equivalent Character Level (EQY CHAR LVL).</em></strong> This column describes the roughly equivalent level of a single character facing a single monster of this challenge rating in a hard encounter. This gives you a quick way to determine how difficult this monster will be when facing characters of a particular level.</p>
+        <p><strong><em>AC/DC.</em></strong> This column indicates the typical Armor Class of a monster of the indicated challenge rating. It also describes the typical Difficulty Class if this monster uses a DC for any of their attacks or other features.</p>
+        <p><strong><em>Hit Points (HP).</em></strong> This column offers the baseline hit points of a monster of a given challenge rating. Feel free to add or subtract hit points within the suggested range based on the monster's in-world features or physiology, or the pacing you want to maintain during a battle.</p>
+        <p><strong><em>Proficient Ability Bonus (PROF BONUS).</em></strong> This column gives the expected bonus for abilities with which the monster is proficient, adding the monster's ability score modifier and proficiency bonus together. This number can be used as an attack bonus, or as a bonus for proficient saving throws and ability checks.</p>
+        <p><strong><em>Damage per Round.</em></strong> This column contains the total expected damage that a monster can deal in a round. Higher-CR monsters typically split this total damage among a number of attacks, instead of doing one big attack that either deals a tremendous amount of damage or misses completely. If a single effect targets two or more characters, such as a fiery breath weapon, the damage for that effect should be half the indicated number.</p>
+        <p><strong><em>Number of Attacks (# ATTACKS).</em></strong> This column notes the number of attacks a monster of a particular challenge rating typically makes per round. The damage per round from the previous column is divided among these multiple attacks in the following column.</p>
+        <p><strong><em>Damage per Attack (DAMAGE).</em></strong> This column shows the baseline amount of damage a monster deals per attack when using the default number of attacks in the previous column. It includes both average damage and a dice equation.</p>
+        <p><strong><em>Example Monsters.</em></strong> This column offers example monsters for each challenge rating. This can help you gauge where your monster fits among a sampling of existing 5e monsters.</p>
+
+        <h3>Building a Monster Steps</h3>
+        <h4>Step 1: Determine Challenge Rating</h4>
+        <p>Begin by determining the challenge rating for your quick monster based on that creature's fiction in the world. When considering the challenge rating of a custom monster, you might compare them to existing creatures on the table.</p>
+        <h4>Step 2: Write Down the Baseline Statistics</h4>
+        <p>Once you've determined a challenge rating for your monster, write down their statistics.</p>
+        <h4>Step 3: Determine Proficient Abilities</h4>
+        <p>Next, determine which abilities—Strength, Dexterity, Constitution, Intelligence, Wisdom, or Charisma—a monster is proficient in, using the Proficient Ability Bonus column on the table.</p>
+        <h4>Step 4: Determine Remaining Abilities</h4>
+        <p>Next, you can determine the modifier (either a penalty or a bonus) that a monster uses for their nonproficient abilities (typically -2 to +4, default +0).</p>
+
+        <h3>Optional Customization Steps</h3>
+        <p><strong>Armor Class:</strong> Adjust AC between 10 (unarmored) and 20+ (plate with shield or supernatural hide) to reflect character concept.</p>
+        <p><strong>Customize Attacks:</strong> Distribute total round damage into thematic attacks, elemental damage types (fire, radiant, necrotic), and ranged options.</p>
+        <p><strong>Monster Features:</strong> Add distinct abilities like breath weapons, spellcasting, legendary actions, or auras.</p>
+      </div>
+    </details>
+
+    <!-- LICENSE & ATTRIBUTION -->
+    <div class="license-card">
+      <h4>License &amp; Attribution</h4>
+      <p>
+        This work includes material taken from the <em>Monster Statistics by Challenge Rating</em> section of the <em>Lazy GM's 5e Monster Builder Resource Document</em> written by Teos Abadía of <a href="https://alphastream.org" target="_blank" rel="noopener noreferrer">Alphastream.org</a>, Scott Fitzgerald Gray of <a href="https://insaneangel.com" target="_blank" rel="noopener noreferrer">Insaneangel.com</a>, and Michael E. Shea of <a href="https://slyflourish.com" target="_blank" rel="noopener noreferrer">SlyFlourish.com</a>, available under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International License</a>.
+      </p>
+      <p style="margin-bottom: 0;">
+        Original source available at <a href="https://slyflourish.com/lazy_5e_monster_building_resource_document.html" target="_blank" rel="noopener noreferrer">slyflourish.com</a>.
+      </p>
+    </div>
+
+    <div style="margin-top: 25px; display: flex; justify-content: flex-start; align-items: center; border-top: 1px solid var(--border-light); padding-top: 15px;">
+      <a href="/" class="nav-btn">&larr; Return to Assistant</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,426 @@
+{
+  "campaign": {
+    "name": "Starter Campaign: The Whispering Ruins",
+    "party_level": "Level 4",
+    "active_ruleset": "5e (2024 — SRD 5.2)",
+    "world_map_url": "/static/starter_assets/world_map_mistwood.webp",
+    "extracted_map_data": {
+      "regions_and_territories": [
+        "The Mistwood",
+        "Oakhaven Frontier",
+        "Eastern Crags"
+      ],
+      "cities_and_settlements": [
+        "Oakhaven"
+      ],
+      "geographical_features": [
+        "Mistwater River",
+        "The Mistwood Pines",
+        "Eastern Crags"
+      ],
+      "landmarks_and_poi": [
+        "The Sunken Observatory",
+        "Standing Stones of the Astral Seal",
+        "Mistwater Stone Bridge"
+      ],
+      "map_notes": "A frontier valley anchored by the timber-walled town of Oakhaven beside the Mistwater River, with an old scouting trail winding northeast through the Mistwood to the domed ruins of the Sunken Observatory."
+    },
+    "discord_speaker_mappings": {},
+    "llm_provider": "gemini",
+    "forge_state": "",
+    "brainstorm_state": "{\"notes\": \"Welcome to TTRPG GM Assistant! Use this Prep Board to map encounters, brainstorm secrets, and track prep. Click Battle Map Builder in the top bar to view the pre-built Courtyard of the Sunken Obelisk map!\", \"cards\": [{\"id\": \"card-intro-1\", \"step_type\": \"Strong Start\", \"title\": \"Ambush at the Sunken Obelisk\", \"description\": \"The party steps into the mossy courtyard as weathered gargoyles detach from the crumbling astrological walls.\", \"mechanical_notes\": \"DC 13 Perception to notice creeping shadows; 2 Observatory Moss Gargoyles (CR 2, 5.5e stats) guarding the central obelisk.\", \"prompt\": \"\", \"monsters\": [{\"name\": \"Observatory Moss Gargoyle\", \"cr\": \"2\", \"in_bestiary\": true, \"entity_id\": \"77777777-7777-4777-8777-777777777777\"}, {\"name\": \"Shadow-Weaver Acolyte\", \"cr\": \"1\", \"in_bestiary\": false}]}, {\"id\": \"card-intro-2\", \"step_type\": \"Social / NPC\", \"title\": \"Council with Fennick the Cartographer\", \"description\": \"An excitable gnome scholar trapped inside a shimmering containment ward, clutching half of an obsidian star-chart.\", \"mechanical_notes\": \"DC 14 Arcana to decipher the containment runes or use Pip's bronze chime key.\", \"prompt\": \"\", \"monsters\": [{\"name\": \"Fennick Copperwhistle\", \"cr\": \"1/4\", \"in_bestiary\": true, \"entity_id\": \"66666666-6666-4666-8666-666666666666\"}]}], \"compiled_one_pager\": \"### 1. Ambush at the Sunken Obelisk\\n### 2. Council with Fennick the Cartographer\"}",
+    "cloud_storage_config": {}
+  },
+  "major_info_nodes": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "title": "Campaign Premise: The Whispering Ruins",
+      "category": "Global Arc",
+      "content": "Deep within the Mistwood lie the sunken ruins of an ancient arcane observatory. Its failing Astral Containment Seal has begun warping wildlife and waking stone guardians while a Shadow-Weaver cabal races to shatter the final lock. Anything starred (⭐ Core Memory) stays pinned across every AI session because it anchors this central plot.",
+      "created_at": "2026-10-19T12:00:00"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "title": "Oakhaven Township",
+      "category": "Setting",
+      "content": "A rugged logging settlement fortified with timber palisades along the western bank of the Mistwater River. The town serves as the party's starting base, supply hub, and haven between Mistwood expeditions.",
+      "created_at": "2026-10-19T12:00:00"
+    }
+  ],
+  "players": [
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "character_name": "Kaelen Dawnstrider",
+      "race": "Human",
+      "class_level": "Paladin 4",
+      "subclasses": "Oath of Devotion",
+      "discord_handle": "@kaelen",
+      "gold": 120.0,
+      "inventory": [
+        "Longsword",
+        "Shield",
+        "Plate Armor",
+        "Amulet of the Sun",
+        "Explorer's Pack"
+      ]
+    },
+    {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "character_name": "Lyra Nightbreeze",
+      "race": "Elf",
+      "class_level": "Rogue 4",
+      "subclasses": "Arcane Trickster",
+      "discord_handle": "@lyra",
+      "gold": 210.0,
+      "inventory": [
+        "Shortbow",
+        "Dual Daggers",
+        "Studded Leather Armor",
+        "Thieves' Tools",
+        "Cloak of Elvenkind"
+      ]
+    },
+    {
+      "id": "55555555-5555-4555-8555-555555555555",
+      "character_name": "Morgran Ironbreaker",
+      "race": "Dwarf",
+      "class_level": "Cleric 4",
+      "subclasses": "Forge Domain",
+      "discord_handle": "@morgran",
+      "gold": 95.0,
+      "inventory": [
+        "Warhammer",
+        "Chain Mail",
+        "Holy Symbol",
+        "Smith's Tools"
+      ]
+    }
+  ],
+  "companions": [
+    {
+      "id": "c1111111-1111-4111-8111-111111111111",
+      "name": "Pip (Clockwork Owl Familiar)",
+      "stat_sheet": "Tiny Construct, Unaligned | AC 13, HP 12 (3d4+4), Speed 5 ft., fly 60 ft. | Flyby, Keen Sight (Perception +4). Carries Fennick's bronze chime key to open the lower observatory prism.",
+      "is_major": false
+    }
+  ],
+  "entities": [
+    {
+      "id": "66666666-6666-4666-8666-666666666666",
+      "name": "Fennick Copperwhistle",
+      "status": "Friendly",
+      "stat_block": {
+        "cr": "1/4",
+        "ac": "12",
+        "hp": "14",
+        "entity_type": "npc",
+        "portrait_url": "/static/starter_assets/fennick_portrait.webp",
+        "local_portrait_url": "/static/starter_assets/fennick_portrait.webp",
+        "token_url": "/static/starter_assets/fennick_token.png",
+        "local_token_url": "/static/starter_assets/fennick_token.png",
+        "vtt_markdown": "### Fennick Copperwhistle\n*Small Humanoid (Forest Gnome), Neutral Good*\n- **Armor Class** 12\n- **Hit Points** 14 (4d6)\n- **Speed** 25 ft.\n- **CR** 1/4 (50 XP)\n- **Skills** Arcana +5, History +5, Investigation +5, Perception +3\n- **Senses** Darkvision 60 ft., Passive Perception 13\n- **Languages** Common, Gnomish, Sylvan, Celestial\n- ***Gnome Cunning.*** Fennick has Advantage on Intelligence, Wisdom, and Charisma saving throws against magic.\n- ***Astral Cartographer.*** Fennick can decipher ancient Observatory star-charts and operate the Astral Dial.\n#### Actions\n- **Dagger.** *Melee or Ranged Weapon Attack:* +4 to hit, reach 5 ft. or range 20/60 ft., one target. *Hit:* 4 (1d4 + 2) piercing damage."
+      },
+      "description": "[Central Campaign Anchor — Starred in Core Memory] An excitable forest-gnome cartographer wearing thick brass spectacles. Because Fennick is the sole living scholar who can translate the Sunken Observatory's Astral Dial across the entire Whispering Ruins campaign arc, keeping him Starred ensures every agent remembers his cipher role.",
+      "hidden_secrets": "Possesses half of the obsidian Astral Seal key and knows the hidden bypass tunnel beneath the Observatory vault that opens the Act III sanctum.",
+      "is_major": true
+    },
+    {
+      "id": "a2222222-2222-4222-8222-222222222222",
+      "name": "Warden Bramwell",
+      "status": "Active",
+      "stat_block": {
+        "cr": "3",
+        "ac": "16",
+        "hp": "45",
+        "entity_type": "npc"
+      },
+      "description": "Grizzled captain of the Oakhaven Timberwatch who hired the party in Session 1 to chart the Mistwood border. (Unstarred local contact — remains in short-term memory while active, unlike plot-critical Starred figures.)",
+      "hidden_secrets": "Suspects a Timberwatch clerk sold early Mistwood survey maps to the Shadow-Weavers.",
+      "is_major": false
+    },
+    {
+      "id": "77777777-7777-4777-8777-777777777777",
+      "name": "Observatory Moss Gargoyle",
+      "status": "Prepped",
+      "stat_block": {
+        "cr": "2",
+        "ac": "15",
+        "hp": "52",
+        "speed": "30 ft., fly 60 ft.",
+        "damage_resistances": "bludgeoning, piercing, and slashing from nonmagical attacks",
+        "damage_immunities": "poison",
+        "condition_immunities": "exhaustion, petrified, poisoned",
+        "traits": [
+          {
+            "name": "False Appearance",
+            "desc": "While the gargoyle remains motionless, it is indistinguishable from an inanimate statue."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "desc": "The gargoyle makes two attacks: one with its bite and one with its claws."
+          },
+          {
+            "name": "Bite",
+            "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage."
+          },
+          {
+            "name": "Claws",
+            "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage."
+          }
+        ],
+        "entity_type": "monster",
+        "portrait_url": "/static/starter_assets/gargoyle_portrait.webp",
+        "local_portrait_url": "/static/starter_assets/gargoyle_portrait.webp",
+        "token_url": "/static/starter_assets/gargoyle_token.png",
+        "local_token_url": "/static/starter_assets/gargoyle_token.png",
+        "vtt_markdown": "### Observatory Moss Gargoyle\n*Medium Elemental, Chaotic Evil*\n- **Armor Class** 15 (Natural Armor)\n- **Hit Points** 52 (7d8 + 21)\n- **Speed** 30 ft., Fly 60 ft.\n- **CR** 2 (450 XP)\n- **Damage Resistances** Bludgeoning, Piercing, and Slashing from Nonmagical Attacks\n- **Damage Immunities** Poison\n- **Condition Immunities** Exhaustion, Petrified, Poisoned\n- **Senses** Darkvision 60 ft., Passive Perception 10\n- ***False Appearance.*** While the gargoyle remains motionless, it is indistinguishable from an inanimate statue.\n#### Actions\n- **Multiattack.** The gargoyle makes two attacks: one with its Bite and one with its Claws.\n- **Bite.** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one target. *Hit:* 5 (1d6 + 2) piercing damage.\n- **Claws.** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one target. *Hit:* 5 (1d6 + 2) slashing damage."
+      },
+      "description": "Weathered stone guardian draped in thick glowing moss and etched with golden arcane sigils (Prepped Bestiary example with bundled portrait & circular VTT token).",
+      "hidden_secrets": "Vulnerable to thunder damage if its moss coating is burned off.",
+      "is_major": false
+    },
+    {
+      "id": "b3333333-3333-4333-8333-333333333333",
+      "name": "Mistwood Alpha Wolf",
+      "status": "Defeated",
+      "stat_block": {
+        "cr": "1",
+        "ac": "14",
+        "hp": "37",
+        "speed": "50 ft.",
+        "entity_type": "monster"
+      },
+      "description": "A leyline-touched silver-furred dire wolf slain along the Mistwood trail during Session 1 (example of a resolved enemy stored cleanly in the Bestiary Archive).",
+      "hidden_secrets": "Its collar bore a charred Shadow-Weaver sigil pointing toward the Observatory.",
+      "is_major": false
+    }
+  ],
+  "story_nodes": [
+    {
+      "id": "88888888-8888-4888-8888-888888888888",
+      "name": "The Sunken Observatory",
+      "region": "Mistwood",
+      "status": "Active",
+      "description": "[Central Campaign Nexus — Starred in Core Memory] Ancient half-submerged domed observatory encircled by runic standing stones. Because its failing Astral Seal drives every corrupted beast and Shadow-Weaver raid across the whole campaign arc, this hub stays Starred in Layer 1 memory.",
+      "active_threats": [
+        "Observatory Moss Gargoyles",
+        "Unstable Astral Seal",
+        "Shadow-Weaver Scouting Party"
+      ],
+      "is_major": true
+    },
+    {
+      "id": "d4444444-4444-4444-8444-444444444444",
+      "name": "Oakhaven Guildhall & Timberyard",
+      "region": "Oakhaven Frontier",
+      "status": "Active",
+      "description": "Palisade-walled frontier trading hall beside the Mistwater Stone Bridge. (Unstarred starting town locale — useful for Session 1 restocking before the story moves permanently into the ruins.)",
+      "active_threats": [
+        "Leaked Timberwatch Survey Maps"
+      ],
+      "is_major": false
+    },
+    {
+      "id": "e5555555-5555-4555-8555-555555555555",
+      "name": "Guild Salvage Charter & Mistwood Supply Cart",
+      "region": "Party Assets",
+      "status": "Active",
+      "description": "[Starred Party Asset] Reinforced two-wheeled expedition cart outfitted by Warden Bramwell with 10 days of rations, 150 ft. of hemp rope, two bullseye lanterns, three Potions of Healing, and a sealed Oakhaven Guild Salvage Charter granting legal claim to arcane relics recovered from the Sunken Observatory.",
+      "active_threats": [],
+      "is_major": true
+    }
+  ],
+  "session_logs": [
+    {
+      "id": "99999999-9999-4999-8999-999999999999",
+      "session_number": "1",
+      "generated_recap": "In Oakhaven, Warden Bramwell issued the party a Guild Salvage Charter and supply cart to investigate erratic leyline surges in the Mistwood. Following the forest trail across the Mistwater Stone Bridge, the heroes defeated the leyline-warped Mistwood Alpha Wolf, rescued Fennick's clockwork owl Pip, and reached the mossy outer courtyard of The Sunken Observatory as dusk fell.",
+      "detected_intent": {}
+    }
+  ],
+  "agent_directives": [
+    {
+      "agent_name": "gm_assistant",
+      "system_prompt": "Unified GM Assistant. Maintain narrative continuity, enforce 5.5e mechanics, and generate vivid tactical and aesthetic descriptions."
+    }
+  ],
+  "directive_badges": [
+    {
+      "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "agent_name": "loremaster",
+      "category": "core",
+      "title": "Narrative Engine & Continuity Anchor",
+      "system_tag": "Core Persona",
+      "conflict_group": null,
+      "content": "Core Persona Directive:\nYou are The Loremaster, a master storyteller, dramatist, and archivist for tabletop roleplaying campaigns.",
+      "default_content": "Core Persona Directive:\nYou are The Loremaster, a master storyteller, dramatist, and archivist for tabletop roleplaying campaigns.",
+      "is_active": true,
+      "sort_order": 0
+    },
+    {
+      "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "agent_name": "the_smith",
+      "category": "core",
+      "title": "Mechanics Scaler & Stat Block Forge",
+      "system_tag": "Core Persona",
+      "conflict_group": null,
+      "content": "Core Persona Directive:\nYou are The Smith, the master of game balance, encounter scaling, and tactical mechanics.",
+      "default_content": "Core Persona Directive:\nYou are The Smith, the master of game balance, encounter scaling, and tactical mechanics.",
+      "is_active": true,
+      "sort_order": 0
+    },
+    {
+      "id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      "agent_name": "the_artist",
+      "category": "core",
+      "title": "Atmosphere & Token Visual Drafter",
+      "system_tag": "Core Persona",
+      "conflict_group": null,
+      "content": "Core Persona Directive:\nYou are The Artist, visualizing the theater of the mind into tokens, portraits, and scene framing.",
+      "default_content": "Core Persona Directive:\nYou are The Artist, visualizing the theater of the mind into tokens, portraits, and scene framing.",
+      "is_active": true,
+      "sort_order": 0
+    }
+  ],
+  "rulebooks": [],
+  "prep_boards": [
+    {
+      "id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+      "title": "Session 2: Infiltration of the Observatory",
+      "notes": "Plan the outer courtyard breach and dialogue with Fennick.",
+      "cards": [
+        {
+          "id": "card-intro-1",
+          "step_type": "Strong Start",
+          "title": "Ambush at the Sunken Obelisk",
+          "description": "The party steps into the mossy courtyard as weathered gargoyles detach from the crumbling astrological walls.",
+          "mechanical_notes": "DC 13 Perception to notice creeping shadows; 2 Observatory Moss Gargoyles (CR 2, 5.5e stats) guarding the central obelisk.",
+          "prompt": "",
+          "monsters": [
+            {
+              "name": "Observatory Moss Gargoyle",
+              "cr": "2",
+              "in_bestiary": true,
+              "entity_id": "77777777-7777-4777-8777-777777777777"
+            },
+            {
+              "name": "Shadow-Weaver Acolyte",
+              "cr": "1",
+              "in_bestiary": false
+            }
+          ]
+        },
+        {
+          "id": "card-intro-2",
+          "step_type": "Social / NPC",
+          "title": "Council with Fennick the Cartographer",
+          "description": "An excitable gnome scholar trapped inside a shimmering containment ward, clutching half of an obsidian star-chart.",
+          "mechanical_notes": "DC 14 Arcana to decipher the containment runes or use Pip's bronze chime key.",
+          "prompt": "",
+          "monsters": [
+            {
+              "name": "Fennick Copperwhistle",
+              "cr": "1/4",
+              "in_bestiary": true,
+              "entity_id": "66666666-6666-4666-8666-666666666666"
+            }
+          ]
+        }
+      ],
+      "compiled_one_pager": "### 1. Ambush at the Sunken Obelisk\n### 2. Council with Fennick the Cartographer"
+    }
+  ],
+  "battle_maps": [
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+      "prep_card_id": "card-intro-1",
+      "name": "Courtyard of the Sunken Obelisk",
+      "grid_width": 24,
+      "grid_height": 24,
+      "grid_cell_size": 70,
+      "art_style": "inked_watercolor",
+      "scene_prompt": "Moss-draped ancient stone observatory courtyard ringed by misty Mistwood pines, ruined perimeter walls along the north and west, a glowing runic obelisk atop a circular stepped dais at center, and a shallow turquoise stream crossed by a weathered timber bridge to the southeast.",
+      "read_aloud_text": "Cool mist curls across cracked grey flagstones where pale golden runes pulse softly around a stepped obelisk at the courtyard's heart. Above the quiet rush of the eastern stream, twin moss-grown statues perch motionlessly atop the broken wall—until their stone eyes flare amber.",
+      "palette_tags": {
+        "slot_1": {
+          "hex": "#8B8589",
+          "name": "Mossy Courtyard Flagstones",
+          "desc": "Weathered cracked grey temple flagstones threaded with bright emerald moss"
+        },
+        "slot_2": {
+          "hex": "#C2B280",
+          "name": "Mistwood Trail & Bridge",
+          "desc": "Packed earth forest approach trail and weathered plank bridge decking"
+        },
+        "slot_3": {
+          "hex": "#1F1F1F",
+          "name": "Ruined Perimeter Walls",
+          "desc": "Half-collapsed dark cut-stone observatory walls offering half and three-quarters cover"
+        },
+        "slot_4": {
+          "hex": "#1E3F66",
+          "name": "Shallow Forest Stream",
+          "desc": "Clear turquoise-blue woodland stream strewn with wet stepping stones (difficult terrain)"
+        },
+        "slot_5": {
+          "hex": "#5A3D28",
+          "name": "Raised Obelisk Dais (+10ft)",
+          "desc": "Concentrically stepped ancient stone plinth holding the glowing astral obelisk"
+        },
+        "slot_6": {
+          "hex": "#3B5323",
+          "name": "Dense Mistwood Pines",
+          "desc": "Impassable outer ring of mist-shrouded evergreen pines and heavy undergrowth"
+        }
+      },
+      "stamps_data": [
+        {
+          "type": "light",
+          "label": "Astral Obelisk",
+          "col": 12,
+          "row": 12,
+          "size": 2,
+          "x": 12,
+          "y": 12,
+          "rotation": 0
+        },
+        {
+          "type": "bridge",
+          "label": "Timber Bridge",
+          "col": 19,
+          "row": 19,
+          "size": 3,
+          "x": 19,
+          "y": 19,
+          "rotation": 45
+        },
+        {
+          "type": "door",
+          "label": "North Breach",
+          "col": 12,
+          "row": 3,
+          "size": 1,
+          "x": 12,
+          "y": 3,
+          "rotation": 0
+        }
+      ],
+      "layers_json": {
+        "environment_type": "outdoor",
+        "walls": [],
+        "doors": [],
+        "lights": [],
+        "scene_stamps": [],
+        "custom_stamps": []
+      },
+      "sketch_data_url": "/static/starter_assets/map_sunken_obelisk_mask.png",
+      "image_url": "/static/starter_assets/map_sunken_obelisk.webp",
+      "thumbnail_url": "/static/starter_assets/map_sunken_obelisk.webp",
+      "candidate_images": [
+        "/static/starter_assets/map_sunken_obelisk.webp"
+      ]
+    }
+  ]
+}

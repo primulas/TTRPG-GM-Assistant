@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a bug, crash, or unexpected behavior in TTRPG GM Assistant
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve TTRPG GM Assistant! Please avoid pasting API keys, private tokens, or personal campaign files below.
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version & Install Method
+      description: Found in the header About modal (e.g. v1.0.0 — Windows Installer / Git Clone)
+      placeholder: "v1.0.0 — Windows 11 Installer"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the issue and steps to reproduce it.
+      placeholder: "1. Opened...\n2. Clicked...\n3. Saw error..."
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized Diagnostic Snapshot (Optional)
+      description: Paste the Markdown snapshot from the in-app "Report Bug / Feedback" button if available.
+      render: markdown

@@ -1,0 +1,43 @@
+{
+  "current_version": "1.0.0",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-01",
+      "title": "Public Release: Tri-Agent TTRPG Workspace, Open Rules & Battle Map Studio",
+      "summary": "Initial v1.0.0 public release of TTRPG GM Assistant featuring The Loremaster, The Smith, and The Artist, 3-tier telescoping campaign memory, bundled SRD 5.1/5.2 and Pathfinder 2e Remaster (ORC) rules, file/JSON character sheet import, VTT stat block presets, Battle Map Builder (BETA), Whisper audio recaps, and a drop-in local plugin SDK.",
+      "changes": [
+        {
+          "category": "Added",
+          "area": "Tri-Agent Orchestration & 3-Tier Memory",
+          "description": "Dedicated workspaces and function-calling tools for The Loremaster (story, inline session recaps, prep boards), The Smith (RAW/RAI rules lawyer, CR math, Bestiary & VTT Stat Block Forge), and The Artist (3x3 portraits/tokens, rulebook spot art, Battle Map Builder BETA), backed by 3-tier telescoping memory with GM-approved proposals."
+        },
+        {
+          "category": "Added",
+          "area": "Bundled Open Rules & Local Compendiums",
+          "description": "Bundled System Reference Document 5.1 & 5.2 (CC BY 4.0), Pathfinder 2e Remaster core rules and Player Core spells (ORC License), and Sly Flourish Lazy GM benchmarks (CC BY 4.0), plus local Markdown, PDF, DOCX, and TXT rulebook uploads indexed in ChromaDB."
+        },
+        {
+          "category": "Added",
+          "area": "Character Sheet Importer & VTT Stat Blocks",
+          "description": "Added Party Characters sheet import/update supporting exported PDFs, JSON (Pathbuilder 2e, Foundry VTT, generic), Markdown, and DOCX with in-place diff preview, plus 3 compact VTT stat block presets (Standard Markdown, AboveVTT with dual-clipboard HTML+plain copy, and Plain-Text FGU/Roll20)."
+        },
+        {
+          "category": "Added",
+          "area": "Battle Map Builder (BETA)",
+          "description": "7-step interactive canvas workspace with 5ft grid guide, biome presets, custom tactical stamps, Nano Banana 2.1 synthesis (1K/2K/4K + Lite fallback), Gemini Batch queue, Co-Pilot diagnostics & diff card, regional inpainting, plate rollback, and VTT WebP export."
+        },
+        {
+          "category": "Added",
+          "area": "Audio Recaps, Plugin SDK & Windows Installer",
+          "description": "Opt-in on-device Faster-Whisper + FFmpeg multi-track Craig .zip transcription with two-stage recap distillation, drop-in local Plugin SDK (Settings .zip installer & UI slots), remote-refreshable Gemini model registry with 404 fallback, rotating pre-migration SQLite backups, and Inno Setup 6 Windows 64-bit packaging."
+        },
+        {
+          "category": "Security",
+          "area": "Local-First Keyring & Safe Packaging",
+          "description": "Native OS Keyring (Windows DPAPI / macOS Keychain) for API keys and cloud credentials, secret masking across campaign JSON saves, path-traversal and zip-slip guards, and core-only isolation mode (GM_ASSISTANT_DISABLE_PLUGINS=1)."
+        }
+      ]
+    }
+  ]
+}

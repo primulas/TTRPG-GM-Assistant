@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Clockwork Badger",
+    "category": "Creature",
+    "summary": "Tiny Construct, CR 1/2 — A brass-plated burrower wound by an internal spring that guards alchemist workshops.",
+    "details": "AC 14 (brass plating), HP 18, Speed 25 ft., Burrow 15 ft. Traits: Spring-Loaded Pounce (adv on first claw attack after burrowing). Actions: Brass Claws (+4 to hit, 1d6+2 slashing)."
+  },
+  {
+    "name": "Lantern of Echoes",
+    "category": "Item",
+    "summary": "Wondrous Item (Uncommon) — Replays the last 30 seconds of whispered speech within 15 feet when the shutter is opened.",
+    "details": "Holds 3 charges; regains 1d3 charges at dusk. Useful for investigative mysteries without breaking stealth encounters."
+  },
+  {
+    "name": "Cinderstep",
+    "category": "Spell",
+    "summary": "2nd-Level Transmutation — Bonus action burst of ash allowing a 20-foot teleport through smoke or open flame.",
+    "details": "Range: Self. Components: V, S. Leaves a brief 5-foot cloud of harmless embers at the departure square."
+  }
+]

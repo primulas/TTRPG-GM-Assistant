@@ -1,0 +1,153 @@
+{
+  "system": "5e (2024 — SRD 5.2)",
+  "version": "SRD 5.2 Baseline (CC-BY-4.0)",
+  "rules": [
+    {
+      "topic": "Actions in Combat",
+      "category": "Combat",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Actions",
+      "keywords": ["action", "combat", "attack", "dash", "disengage", "dodge", "help", "hide", "influence", "magic", "ready", "search", "study", "utilize"],
+      "content": "On your turn, you can take one Action from the following standard options:\n- Attack: Make one or more weapon or unarmed attacks (subject to Extra Attack).\n- Dash: Gain extra movement equal to your Speed for the current turn.\n- Disengage: Your movement doesn't provoke Opportunity Attacks for the rest of the turn.\n- Dodge: Until the start of your next turn, any attack roll made against you has Disadvantage if you can see the attacker, and you make Dexterity saving throws with Advantage. Lost if Incapacitated or Speed drops to 0.\n- Help: Give Advantage to an ally's next ability check or attack roll before your next turn.\n- Hide: Make a DC 15 Dexterity (Stealth) check while heavily obscured or behind three-quarters/total cover to gain the Invisible condition.\n- Influence: Persuade, deceive, or intimidate an NPC to shift their attitude.\n- Magic: Cast a spell, use a magic item, or activate a magical feature that requires a Magic action.\n- Ready: Prepare an action with a defined trigger, releasing it using your Reaction before your next turn.\n- Search: Make an ability check (Wisdom Perception/Survival or Intelligence Investigation) to locate a creature, object, or clue.\n- Study: Make an Intelligence check (Arcana, History, Nature, Religion, Investigation) to deduce facts about a creature or lore.\n- Utilize: Use a nonmagical object that requires an action to operate (e.g., open a locked chest, pull a lever)."
+    },
+    {
+      "topic": "Areas of Effect & Ongoing Hazard Timing",
+      "category": "Spellcasting",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Casting Spells - Areas of Effect & Hazards",
+      "keywords": ["area of effect", "aoe", "hazard", "timing", "enters", "moonbeam", "spirit guardians", "cloud of daggers", "once per turn", "emanation damage"],
+      "content": "2024 Standardized Ongoing Area of Effect & Hazard Timing:\nIn the 2024 rules revision, persistent damage zones and hazardous areas of effect (e.g., Moonbeam, Spirit Guardians, Cloud of Daggers, Blade Barrier) follow a standardized trigger structure, replacing legacy 2014 inconsistencies:\n1. Four Trigger Points: A creature is subjected to the spell's effect/saving throw when:\n   a) The area appears on the creature's space (when initially cast).\n   b) The area moves into the creature's space (e.g., moving Moonbeam or walking with Spirit Guardians).\n   c) The creature enters the area on a turn.\n   d) The creature ends its turn in the area.\n2. Once-Per-Turn Restriction: A creature can be subjected to the effect/save only ONCE per turn. If a creature takes damage when Moonbeam is cast upon it on your turn, it does NOT take damage again if you move the beam back over it on that same turn.\n3. Forced Movement: If an ally shoves or pulls an enemy into the area on a DIFFERENT turn, that enemy enters the area on that turn and must make the save."
+    },
+    {
+      "topic": "Emanation (Area of Effect Shape)",
+      "category": "Spellcasting",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Rules Glossary - Emanation",
+      "keywords": ["emanation", "shape", "area of effect", "aura", "spirit guardians", "anti-magic field"],
+      "content": "Emanation Shape in 2024 (New standard AoE shape):\n- Origin: An Emanation extends in straight lines from the creature or object that is its point of origin in all directions up to a specified distance.\n- Exclusion: The creature or object at the origin is NOT inside the Emanation unless the creator decides otherwise.\n- Movement: An Emanation moves with the creature or object that created it.\n- Line of Sight: An Emanation is blocked by total cover unless the spell or feature states otherwise."
+    },
+    {
+      "topic": "Moonbeam Spell (2024 Revision)",
+      "category": "Spells",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Spells - Moonbeam",
+      "keywords": ["moonbeam", "druid", "spell", "cylinder", "radiant", "shapechanger", "damage timing"],
+      "content": "Moonbeam in 2024 Revision:\n- Level: 2nd-level Evocation (Druid).\n- Casting Time: 1 Action. Range: 120 feet. Components: V, S, M. Duration: Concentration, up to 1 minute.\n- Area: Cylinder (5-foot radius, 40-foot-high).\n- Standard 2024 Timing: When the cylinder appears, each creature in it must make a Constitution saving throw. A creature must also make this save when the spell's area moves into its space and when it enters the spell's area or ends its turn there. A creature makes this save only once per turn.\n- Effect: Deals 2d10 Radiant damage on a failed save, or half as much on a successful save.\n- Shapechangers: A shapechanger makes the saving throw with Disadvantage. If it fails, it instantly reverts to its original form and can't assume a different form until it leaves the spell's light.\n- Moving the Beam: As a Magic action on subsequent turns, you can move the cylinder up to 60 feet in any direction.\n- At Higher Levels: Damage increases by 1d10 for each slot level above 2nd."
+    },
+    {
+      "topic": "Spirit Guardians Spell (2024 Revision)",
+      "category": "Spells",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Spells - Spirit Guardians",
+      "keywords": ["spirit guardians", "cleric", "spell", "emanation", "radiant", "necrotic", "speed", "damage timing"],
+      "content": "Spirit Guardians in 2024 Revision:\n- Level: 3rd-level Conjuration (Cleric).\n- Casting Time: 1 Action. Range: Self. Components: V, S, M. Duration: Concentration, up to 10 minutes.\n- Area: 15-foot Emanation originating from you.\n- Speed Reduction: The speed of affected creatures you designate as enemies is halved while in the area.\n- Standard 2024 Timing: When the Emanation appears, when it moves into a creature's space, and when a creature enters it or ends its turn there, the creature must make a Wisdom saving throw. A creature makes this save only once per turn.\n- Effect: Deals 3d8 Radiant (if good/neutral) or Necrotic (if evil) damage on a failed save, or half on a success.\n- At Higher Levels: Damage increases by 1d8 for each slot level above 3rd."
+    },
+    {
+      "topic": "Cloud of Daggers Spell (2024 Revision)",
+      "category": "Spells",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Spells - Cloud of Daggers",
+      "keywords": ["cloud of daggers", "slashing", "cube", "move cube", "damage timing"],
+      "content": "Cloud of Daggers in 2024 Revision:\n- Level: 2nd-level Conjuration (Bard, Sorcerer, Warlock, Wizard).\n- Casting Time: 1 Action. Range: 60 feet. Duration: Concentration, up to 1 minute.\n- Area: 5-foot Cube.\n- Standard 2024 Timing: When the cube appears, when it moves into a creature's space, and when a creature enters it or ends its turn there, the creature takes 4d4 Slashing damage (no saving throw). Triggers only once per turn.\n- New 2024 Mobility: On your subsequent turns, you can take a Magic action to move the cube up to 30 feet in any direction.\n- At Higher Levels: Damage increases by 2d4 for each slot level above 2nd."
+    },
+    {
+      "topic": "Opportunity Attacks",
+      "category": "Combat",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Combat - Opportunity Attacks",
+      "keywords": ["opportunity attack", "reaction", "reach", "disengage", "forced movement", "leaves reach"],
+      "content": "Opportunity Attacks in 2024:\n- Trigger: You can make an Opportunity Attack when a creature that you can see leaves your reach.\n- Reaction: You use your Reaction to make one melee attack with a weapon or an Unarmed Strike against the provoking creature.\n- Timing: The attack occurs right before the creature leaves your reach.\n- Exceptions (No Opportunity Attack Provoked):\n  1. The creature took the Disengage action on its turn.\n  2. The creature is moved without using its movement, action, bonus action, or reaction (e.g., pushed by the Push mastery, Shoved, or falling).\n  3. Teleportation: Teleporting out of reach never provokes an Opportunity Attack."
+    },
+    {
+      "topic": "Bonus Action Spellcasting & Slot Limits",
+      "category": "Spellcasting",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Casting Spells - One Spell with a Spell Slot per Turn",
+      "keywords": ["spell", "bonus action", "spell slot", "casting", "cantrip", "two spells", "counterspell"],
+      "content": "One Spell with a Spell Slot per Turn Rule (2024 Revision):\nOn a turn, you can expend only ONE spell slot to cast a spell. This supersedes the legacy 2014 'bonus action cantrip' wording.\nKey implications:\n1. If you cast a spell using a spell slot as a Bonus Action (e.g., Misty Step, Healing Word), you cannot cast any other spell on that turn that expends a spell slot. You CAN still cast a cantrip with a casting time of an Action (since cantrips do not expend spell slots).\n2. If you cast a leveled spell with an Action (e.g., Fireball), you cannot cast a Bonus Action spell that expends a spell slot.\n3. Action Surge: Even with Action Surge, you cannot cast two leveled spells that expend spell slots on the same turn.\n4. Reaction Spells: You cannot cast Shield or Counterspell on your OWN turn if you already expended a spell slot to cast a spell on that turn (e.g., if an enemy Counterspells your Fireball on your turn, you cannot Counterspell their Counterspell if Fireball used a slot). However, you can cast reaction spells freely on other creatures' turns."
+    },
+    {
+      "topic": "Counterspell (2024 Revision)",
+      "category": "Spells",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Spells - Counterspell",
+      "keywords": ["counterspell", "reaction", "saving throw", "constitution save", "spell slot"],
+      "content": "Counterspell in 2024 Revision:\n- Level: 3rd-level Abjuration (Sorcerer, Warlock, Wizard).\n- Casting Time: 1 Reaction, taken when you see a creature within 60 feet casting a spell with verbal, somatic, or material components.\n- Mechanical Overhaul (No longer an ability check):\n  1. The target caster must make a Constitution saving throw against your spell save DC.\n  2. On a failed save, the target's spell fails and has no effect, and the spell slot is wasted.\n  3. On a successful save, the target's spell takes effect normally.\n- Upcasting: Casting with a higher-level slot does not change the mechanics (the DC remains your spell save DC)."
+    },
+    {
+      "topic": "Grappling and Shoving",
+      "category": "Combat",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Unarmed Strike - Grapple & Shove",
+      "keywords": ["grapple", "grappling", "shove", "unarmed strike", "escape", "athletics", "saving throw", "dc"],
+      "content": "Grappling and Shoving in 2024 (Replaces contested Athletics rolls):\nWhen you make an Unarmed Strike as part of the Attack action, you can choose damage, Grapple, or Shove:\n1. Grapple: The target must make a Strength or Dexterity saving throw (target's choice). The DC equals 8 + your Strength modifier + your Proficiency Bonus. On a failed save, the target gains the Grappled condition.\n2. Shove: Target makes a Strength or Dexterity saving throw against the same DC (8 + Str mod + Prof). On a failed save, you push the target 5 feet away or knock it Prone.\n3. Size Restriction: The target can be no more than one size larger than you, and you must have at least one free hand.\n4. Escaping a Grapple: A grappled creature can spend an action to make a Strength or Dexterity check against the escape DC, OR make a Strength or Dexterity saving throw at the end of each of its turns, ending the condition on a success.\n5. Moving a Grappled Target: Moving a grappled creature halves your speed unless the creature is two or more sizes smaller than you."
+    },
+    {
+      "topic": "Surprise",
+      "category": "Combat",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Combat - Initiative & Surprise",
+      "keywords": ["surprise", "surprised", "ambush", "initiative", "first turn"],
+      "content": "Surprise in 2024 (Replaces the legacy turn-skipping 'Surprise round'):\nWhen combat starts, if a creature is unaware of opponents and caught off-guard:\n1. The surprised creature has Disadvantage on its Initiative roll.\n2. The surprised creature does NOT lose its turn or actions. When its turn arrives in the initiative order, it can move, take actions, and take bonus actions normally.\n3. The creature can use its Reaction as soon as its first turn begins or ends as normal."
+    },
+    {
+      "topic": "Drinking and Administering Potions",
+      "category": "Equipment",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Equipment - Potions",
+      "keywords": ["potion", "healing potion", "drink potion", "administer potion", "bonus action"],
+      "content": "Drinking or Administering a Potion in 2024:\n- Drinking a potion yourself takes a Bonus Action (previously an Action in 2014).\n- Administering a potion to another creature (such as an unconscious ally) takes a Bonus Action (previously an Action in 2014)."
+    },
+    {
+      "topic": "Weapon Masteries",
+      "category": "Combat",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Weapon Mastery Properties",
+      "keywords": ["weapon mastery", "mastery", "cleave", "graze", "nick", "push", "sap", "slow", "topple", "vex"],
+      "content": "Characters with the Weapon Mastery feature can unlock tactical mastery properties on eligible weapons:\n- Cleave: When you hit a creature with a melee attack roll, you can make an attack roll against a second creature within 5 ft of the first that is also within your reach. On hit, the second creature takes weapon damage without ability modifier.\n- Graze: If you miss a creature with an attack roll, you still deal damage equal to the ability modifier you used for the attack roll.\n- Nick: You can make the additional attack of the Light weapon property as part of the Attack action instead of as a Bonus Action (usable once per turn).\n- Push: On hit, you can push a creature up to 10 feet straight away if it is Large or smaller (no saving throw).\n- Sap: On hit, the target has Disadvantage on its next attack roll before the start of your next turn.\n- Slow: On hit, reduce the target's speed by 10 feet until the start of your next turn (doesn't stack from multiple hits).\n- Topple: On hit, force the target to make a Constitution saving throw (DC 8 + ability mod + Prof) or fall Prone.\n- Vex: On hit, you gain Advantage on your next attack roll against that target before the end of your next turn."
+    },
+    {
+      "topic": "Two-Weapon Fighting & Light Weapon Property",
+      "category": "Combat",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Weapon Properties - Light",
+      "keywords": ["two-weapon fighting", "light property", "dual wield", "offhand attack", "nick", "bonus action"],
+      "content": "Two-Weapon Fighting in 2024:\nWhen you take the Attack action on your turn and attack with a weapon that has the Light property, you can make one extra attack with a different Light weapon you are holding.\n- Standard: The extra attack uses a Bonus Action. You do not add your ability modifier to the damage of this bonus attack unless you have the Two-Weapon Fighting fighting style or your modifier is negative.\n- Nick Mastery: If the second weapon has the Nick mastery property, the extra attack is made as part of the Attack action rather than consuming your Bonus Action (once per turn)."
+    },
+    {
+      "topic": "Divine Smite",
+      "category": "Classes",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Paladin Spells - Divine Smite",
+      "keywords": ["divine smite", "smite", "paladin", "bonus action", "counterspell"],
+      "content": "Divine Smite in 2024 (Converted from a class feature into a Level 1 Paladin Spell):\n- Casting Time: 1 Bonus Action, taken immediately after hitting a target with a melee weapon or unarmed strike.\n- Level: 1st-level Evocation spell (Paladin).\n- Cost: Expends a 1st-level spell slot or higher.\n- Effect: Deals 2d8 Radiant damage + 1d8 per slot level above 1st (max 5d8), plus an extra 1d8 if target is Fiend or Undead.\n- Critical Rules Interactions:\n  1. Uses a Bonus Action: A Paladin cannot cast another leveled spell on the same turn (due to the One Spell Slot per Turn rule).\n  2. It IS a spell: It can be Counterspelled, cannot be cast inside an Antimagic Field, and cannot be cast while silenced if it has verbal components."
+    },
+    {
+      "topic": "D20 Tests & Heroic Inspiration",
+      "category": "Core Rules",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Rules Glossary - D20 Test & Inspiration",
+      "keywords": ["d20 test", "heroic inspiration", "inspiration", "critical hit", "natural 20", "natural 1"],
+      "content": "D20 Tests and Heroic Inspiration in 2024:\n1. D20 Test: An umbrella term for Attack Rolls, Ability Checks, and Saving Throws.\n2. Natural 20 and Natural 1:\n   - Attack Rolls: Natural 20 is an automatic hit and critical hit. Natural 1 is an automatic miss.\n   - Ability Checks and Saving Throws: Rolling a 20 or 1 is NOT an automatic success or failure by RAW unless an explicit feature states otherwise, but totals still determine success.\n3. Heroic Inspiration:\n   - When you have Heroic Inspiration, you can expend it to reroll any die you just rolled (not just d20s), and you must use the new roll.\n   - You can also pass your Heroic Inspiration to an ally who lacks it after a roll."
+    },
+    {
+      "topic": "Exhaustion Condition",
+      "category": "Conditions",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Rules Glossary - Exhaustion",
+      "keywords": ["exhaustion", "exhausted", "levels of exhaustion", "d20 test penalty"],
+      "content": "Exhaustion Condition in 2024 (Replaces the 6 distinct legacy tiers):\n- Exhaustion is measured in 10 levels.\n- D20 Test Penalty: Whenever you make a D20 Test (attack roll, ability check, or saving throw), you subtract your current Exhaustion level from the roll.\n- Speed Reduction: Your Speed is reduced by a number of feet equal to 5 times your Exhaustion level.\n- Death: If your Exhaustion level reaches 10, you die immediately.\n- Recovery: Finishing a Long Rest reduces your Exhaustion level by 1, provided you have ingested food and water."
+    },
+    {
+      "topic": "Hiding & Invisible Condition",
+      "category": "Stealth",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Rules Glossary - Hide & Invisible",
+      "keywords": ["hide", "stealth", "invisible", "invisibility", "blindsight", "truesight", "unseen"],
+      "content": "Hiding & Invisibility in 2024:\n1. Taking the Hide Action: Make a DC 15 Dexterity (Stealth) check while heavily obscured or behind three-quarters/total cover. On success, you gain the Invisible condition until found or broken.\n2. Invisible Condition Benefits:\n   - Surprise Advantage: You have Advantage on Initiative rolls.\n   - Concealment: You are impossible to see without the aid of magic or a special sense (like Blindsight or Truesight).\n   - Attacks: Attack rolls against you have Disadvantage, and your attack rolls have Advantage against creatures that cannot see you.\n3. Breaking Hiding: Ends immediately if you make a sound louder than a whisper, hit or miss with an attack, cast a spell with verbal components, or an enemy spots you."
+    },
+    {
+      "topic": "Resting (Short and Long Rests)",
+      "category": "Adventuring",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Resting",
+      "keywords": ["short rest", "long rest", "hit dice", "healing", "interrupted rest"],
+      "content": "Resting Rules in 2024:\n- Short Rest: A rest of at least 1 hour of light activity. Characters can spend Hit Dice to regain HP.\n- Long Rest: A rest of at least 8 hours (at least 6 hours sleeping, up to 2 hours light activity). Regain all lost HP, half maximum Hit Dice (min 1), and reduce Exhaustion by 1.\n- Interruption: An interruption of 1 hour or more of walking, fighting, casting spells, or similar strenuous activity stops the rest. If interrupted before completion, characters can resume the rest rather than completely restarting from 0."
+    },
+    {
+      "topic": "Death Saving Throws & Stabilizing",
+      "category": "Combat",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Dropping to 0 Hit Points",
+      "keywords": ["death save", "death saving throw", "stabilize", "unconscious", "natural 20 death save"],
+      "content": "Death Saving Throws in 2024:\n- When you start your turn with 0 Hit Points, you must make a Death Saving Throw (DC 10, no modifiers unless granted by a feature).\n- Success: 3 successes stabilize you.\n- Failure: 3 failures result in death. Rolling a 1 counts as two failures. Taking damage at 0 HP counts as one failure (two if a critical hit).\n- Natural 20: If you roll a 20 on a death save, you immediately regain 1 Hit Point and become conscious.\n- Stabilizing an Ally: A creature can use an Action to administer first aid with a DC 10 Wisdom (Medicine) check or a healer's kit charge. A stable creature has 0 HP and is Unconscious, but doesn't make death saves, and regains 1 HP after 1d4 hours."
+    },
+    {
+      "topic": "Conditions Summary (2024)",
+      "category": "Conditions",
+      "citation": "SRD 5.2 (CC-BY-4.0) — Rules Glossary - Conditions",
+      "keywords": ["conditions", "blinded", "charmed", "deafened", "frightened", "grappled", "incapacitated", "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious"],
+      "content": "Key 2024 Condition Specifics:\n- Blinded: Can't see, fail checks requiring sight. Attacks against have Advantage; attacks made have Disadvantage.\n- Charmed: Can't attack charmer, charmer has Advantage on social ability checks.\n- Grappled: Speed is 0. Attacks against creatures other than the grappler have Disadvantage. Grappler can drag target at half speed.\n- Incapacitated: Can't take Actions or Reactions. Concentration is broken. Disadvantage on Initiative.\n- Invisible: Concealed; Advantage on Initiative; attacks against have Disadvantage; attacks made have Advantage (bypassed by Blindsight/Truesight).\n- Paralyzed: Incapacitated, can't move or speak. Auto-fail Str/Dex saves. Attacks against have Advantage; hits within 5 ft are critical hits.\n- Poisoned: Disadvantage on attack rolls and ability checks.\n- Prone: Crawling costs extra movement (1 extra ft per ft). Disadvantage on attack rolls. Attacks against within 5 ft have Advantage; attacks beyond 5 ft have Disadvantage.\n- Restrained: Speed 0. Attacks against have Advantage; attacks made have Disadvantage. Disadvantage on Dex saves.\n- Stunned: Incapacitated, can't move, speak falteringly. Auto-fail Str/Dex saves. Attacks against have Advantage.\n- Unconscious: Incapacitated, Prone, drop what you are holding. Auto-fail Str/Dex saves. Attacks within 5 ft are critical hits."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-06",
+  "models": {
+    "text_primary": "gemini-3.5-flash",
+    "text_fallback": "gemini-3.5-flash-lite",
+    "image_primary": "gemini-nano-banana-2.1",
+    "image_fallback": "gemini-3.1-flash-lite-image"
+  },
+  "notes": "Remote-refreshable Gemini model registry. Env overrides (DEFAULT_GEMINI_MODEL, PRIMARY_IMAGE_MODEL, FALLBACK_IMAGE_MODEL) take precedence."
+}

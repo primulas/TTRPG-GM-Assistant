@@ -1,0 +1,55 @@
+{
+  "system": "5e (2014 — SRD 5.1)",
+  "version": "SRD 5.1 Baseline (CC-BY-4.0)",
+  "rules": [
+    {
+      "topic": "Actions in Combat",
+      "category": "Combat",
+      "citation": "SRD 5.1 (CC-BY-4.0) — Actions in Combat",
+      "keywords": ["action", "combat", "attack", "cast a spell", "dash", "disengage", "dodge", "help", "hide", "ready", "search", "use an object"],
+      "content": "On your turn in 2014 5e, you can take one of the following Actions:\n- Attack: Make one or more weapon/unarmed attacks.\n- Cast a Spell: Cast a spell with a casting time of 1 action.\n- Dash: Gain extra movement equal to your speed.\n- Disengage: Your movement doesn't provoke opportunity attacks for the rest of the turn.\n- Dodge: Until the start of your next turn, attacks against you have disadvantage if you can see attacker, and you make Dex saves with advantage.\n- Help: Lend aid to an ally's check or grant advantage on their next attack roll.\n- Hide: Make a Dexterity (Stealth) check in an attempt to hide.\n- Ready: Specify a trigger and action to release as a Reaction.\n- Search: Devote attention to finding something (Perception or Investigation).\n- Use an Object: Interact with an object when that interaction requires an action."
+    },
+    {
+      "topic": "Bonus Action Spellcasting Rule",
+      "category": "Spellcasting",
+      "citation": "SRD 5.1 (CC-BY-4.0) — Casting Time - Bonus Action",
+      "keywords": ["bonus action spell", "cantrip", "two spells", "casting time", "misty step"],
+      "content": "2014 Bonus Action Spellcasting Rule:\n'A spell cast with a bonus action is especially swift. You must use a bonus action on your turn to cast the spell, provided that you haven't already taken a bonus action this turn. You can't cast another spell during the same turn, except for a cantrip with a casting time of 1 action.'\nKey points:\n1. If you cast ANY bonus action spell (cantrip or leveled), you cannot cast ANY leveled spell on the same turn, only cantrips with a casting time of 1 action.\n2. Action Surge: If you use Action Surge and do NOT cast a bonus action spell, you CAN cast two leveled spells using your two actions."
+    },
+    {
+      "topic": "Grappling and Shoving",
+      "category": "Combat",
+      "citation": "SRD 5.1 (CC-BY-4.0) — Melee Attacks - Grappling & Shoving",
+      "keywords": ["grapple", "grappling", "shove", "athletics", "acrobatics", "contested check", "escape"],
+      "content": "2014 Grappling and Shoving (Contested Ability Checks):\n1. Grapple: Replace one attack in the Attack action. Make a Strength (Athletics) check contested by the target's Strength (Athletics) or Dexterity (Acrobatics) check (target's choice). On success, target gains Grappled condition.\n2. Shove: Replace one attack in the Attack action. Contested Athletics check vs target's Athletics or Acrobatics. On success, push 5 ft or knock Prone.\n3. Escape: Target uses an Action to make a Strength (Athletics) or Dexterity (Acrobatics) check contested by your Strength (Athletics) check."
+    },
+    {
+      "topic": "Surprise",
+      "category": "Combat",
+      "citation": "SRD 5.1 (CC-BY-4.0) — Combat - Surprise",
+      "keywords": ["surprise", "surprised", "surprise round", "stealth vs passive perception"],
+      "content": "2014 Surprise:\nIf you're surprised at the beginning of combat:\n1. You can't move or take an action on your first turn of the combat.\n2. You can't take a reaction until that first turn ends.\n3. There is no separate 'surprise round'; surprised creatures skip their actions during the first round of initiative."
+    },
+    {
+      "topic": "Drinking and Administering Potions",
+      "category": "Equipment",
+      "citation": "SRD 5.1 (CC-BY-4.0) — Magic Items - Potions",
+      "keywords": ["potion", "healing potion", "drink potion", "administer potion", "action"],
+      "content": "2014 Potion Rules (RAW):\n- Drinking a potion requires an Action.\n- Administering a potion to an unconscious creature requires an Action."
+    },
+    {
+      "topic": "Divine Smite",
+      "category": "Classes",
+      "citation": "SRD 5.1 (CC-BY-4.0) — Paladin - Divine Smite",
+      "keywords": ["divine smite", "paladin", "smite", "slot", "counterspell"],
+      "content": "2014 Divine Smite (Class Feature, not a spell):\n- Starting at 2nd level, when you hit a creature with a melee weapon attack, you can expend one spell slot to deal radiant damage to the target in addition to weapon damage.\n- Deals 2d8 for 1st level slot, +1d8 per slot level higher (max 5d8), +1d8 if undead or fiend.\n- Critical details: Does NOT consume an action or bonus action. It is NOT a spell and cannot be Counterspelled."
+    },
+    {
+      "topic": "Exhaustion (2014 Six Levels)",
+      "category": "Conditions",
+      "citation": "SRD 5.1 (CC-BY-4.0) — Conditions - Exhaustion",
+      "keywords": ["exhaustion", "levels of exhaustion", "disadvantage"],
+      "content": "2014 Exhaustion (6 discrete cumulative tiers):\n- Level 1: Disadvantage on ability checks\n- Level 2: Speed halved\n- Level 3: Disadvantage on attack rolls and saving throws\n- Level 4: Hit point maximum halved\n- Level 5: Speed reduced to 0\n- Level 6: Death"
+    }
+  ]
+}

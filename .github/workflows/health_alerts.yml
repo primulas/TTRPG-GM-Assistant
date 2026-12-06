@@ -1,0 +1,57 @@
+name: Weekly Maintenance Alerts
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check-next-python:
+    runs-on: ubuntu-latest
+    outputs:
+      py312_status: ${{ steps.dryrun.outputs.status }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dry-run dependency resolution on Python 3.12
+        id: dryrun
+        run: |
+          python -m pip install --upgrade pip --quiet
+          if pip install --dry-run -r backend/requirements.txt > /dev/null 2>&1; then
+            echo "status=ready (all wheels/deps resolved on Python 3.12)" >> "$GITHUB_OUTPUT"
+          else
+            echo "status=not-ready (dependency resolution failed on Python 3.12)" >> "$GITHUB_OUTPUT"
+          fi
+
+  maintenance-alerts:
+    needs: check-next-python
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install checker dependencies
+        run: pip install --quiet requests google-genai
+
+      - name: Run Gemini model & Python EOL alerts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PINNED_PYTHON_CYCLE: "3.11"
+          NEXT_PYTHON_STATUS: ${{ needs.check-next-python.outputs.py312_status }}
+        run: python backend/scripts/check_maintenance_alerts.py
