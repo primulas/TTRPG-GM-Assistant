@@ -87,7 +87,7 @@ cd TTRPG-GM-Assistant
 | **The Loremaster & The Smith** (chat, memory proposals, `lookup_rule`, encounter math, Forge stat blocks, prep boards, session recaps) | **Works 100% Free** (`gemini-3.5-flash`) | Works with higher rate limits |
 | **Campaign Wizard & World Map** (AI roster/note extraction, reading uploaded world maps) | **Works 100% Free** (multimodal image input) | Works with higher rate limits |
 | **The Artist — Text & Manual Tools** (`Draft Art Concepts`, manual image upload, circular VTT token cropping) | **Works 100% Free** | Works |
-| **Local / Offline Features** (SQLite campaign data, manual Forge/Prep, ChromaDB rulebook search, PDF/JSON/Markdown character sheet import, local Whisper transcription, Ollama mode, drop-in local plugins) | **Works 100% Free** (no Gemini quota used) | Works |
+| **Local / Offline Features** (SQLite campaign data, manual Forge/Prep, ChromaDB rulebook search, PDF/JSON/Markdown character sheet import, local Whisper transcription, drop-in local plugins) | **Works 100% Free** (no Gemini quota used) | Works |
 | **Art Studio Visual Generation** (`3x3` Multipane image grids, `generate_creature_visual_options`, `illustrate_rulebook_section`, and **Battle Map Builder (BETA)**) | **Does NOT work** (Google restricts image output to billing-enabled projects) | **Works** (approx. `~$0.03–$0.05` per `3x3` grid, `~$0.03–$0.11` per map plate) |
 
 * **How Cheap Is Pay-As-You-Go? (Typical Table Examples):** For a normal weekly campaign using `gemini-3.5-flash`, text chat, rules lookup, prep, and recaps cost only pennies per session. Adding occasional `3x3` character/monster token grids (`~$0.03–$0.05`) and a Battle Map plate (`~$0.03–$0.11`, or half off via Batch queue) typically totals **under `~$1–$2/month`**.
@@ -176,7 +176,6 @@ By default, all creature tokens and assets save locally to `backend/static/uploa
 * **Remote Model Registry & Automatic Fallbacks:** Gemini text/image model IDs are managed centrally in `backend/data/models.json` (with 24-hour cached refresh and automatic fallback to secondary models if Google retires a model ID).
 * **Opt-In / Manual Components (Excluded from Auto-Updates):**
   * **Whisper + FFmpeg Audio Recaps:** Opt-in on-demand download from *Story / Recaps*; cached outside core app binaries.
-  * **Local LLM Mode (Ollama):** User-managed opt-in local runtime.
   * **Python Minor Version Upgrades:** Shipped only inside tested full portable releases, never live in-place swaps.
 
 ---
@@ -228,7 +227,7 @@ TTRPG GM Assistant supports optional local plugins installed either via **Settin
 
 ## Privacy & Support Boundaries
 
-* **Local-First Privacy:** Campaigns, SQLite databases, uploaded documents/maps, audio recordings, and API keys remain local on your machine (using OS Keyring / Credential Manager for secrets). AI requests go directly from your PC to Google Gemini or your configured local Ollama server.
+* **Local-First Privacy:** Campaigns, SQLite databases, uploaded documents/maps, audio recordings, and API keys remain local on your machine (using OS Keyring / Credential Manager for secrets). AI requests go directly from your PC to Google Gemini.
 * **Paid Installer vs. Free Source:** Running from source via Python (`start_app.bat` / `start_app.sh`) is 100% free under MIT. Pre-packaged Windows 10/11 (64-bit) installers support ongoing development.
 * **Support Scope:** Support covers core app and installer issues. It does not cover Google Cloud billing/quota configuration, local GPU driver setup, or untrusted third-party plugins.
 
